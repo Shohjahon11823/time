@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таймер обратного отсчета</title>
+    <style>
+        /* Стили для основного фона */
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F5B062, #D45B34);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Добавление эффекта шума/зернистости на фон */
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXWBgYGHh4d5eXlzc3OLi4ubm5uVlZWPj4+NjY19fX2JiYl/f39ra2uRkZGZmZlpaWmXl5dvb29xcXGTk5NnZ2c8TV1mAAAAG3RSTlNAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAvEOwtAAAFVklEQVR4XpWWB67c2BUFb3g557T/hRo9/WUMZHlgr4Bg8Z4qQgQJlHI4A8SzFVrapvmTF9O7dmYRFZ60YiBhJRCgh1FYhiLAmdvX0CzTOpNE77ME0Zty/nWWzchDtiqrmQDeuv3powQ5ta2eN0FY0InkqDD73lT9c9lEzwUNqgFHs9VQce3TVClFCQrSTfOiYkVJQBmpbq2L6iZavPnAPcoU0dSw0SUTqz/G4eaFWdpSNE_UUcvrU3T7aEVWshXgDwAJs9gFXMCIHvtAIpG1sIL16memqmDUvhHrAkoA8rGGRJfrvi5E7Awnxl8LoHcJbSQxxhKr2CCZpBYAQcUFghGjwTFs4rtT6i8+QiCSUIFULYgBlaCHI4kQP5/dUG/gnKHVXUfHAVSloD7b4wuyCBn/WMceK4CLIZoaM6i05stWB+AhTYmYAdyJCjai59vEGGKtcDpbA9kXWI0bfbDROP2CoJgcJDbBZ0rTwVwpWggOBovH4GjwJBxw0NHhQVj2eADU8iRMEjvwBEcYO/s2QEeDRr2DG1pr5gI2iPEBCs5mo29ff7M5ztA7SnsPAGOxIYRMdGmM6/S1iUvk5+Y1E4AbxgLUyNe79ADWHG8rS2WqG3DBCp38GbtQB+KaN2FW4/0APdxP0ttdoHAg+71YIomd1ADiTefyM_N8AcsJC2gYscD3lfgbbACQ4GBltAWAHi9s2uc294CHoQ6Bsg2sXBygBNQiUe72MgkBNZfIrvQTxCZy3a1SJvWzB29SCbE/m1IEMA240wWU_Q+qN+A/5/HcwT3ebrk6s9j6L9s/scLpdvRYnqI0ps3fR9w+2m6M5+VHONaDHGk2S2rSF5922_F8237wOFswv1_a_1xO3Gps_E--W9cmre2Cxv2p2w+g3HGD2dhBE57i_jrNb0Gf25Vz0zBq15f7GZ8mL9fJ5zPEG8G+2_coc1_g40fG_qy3_v_9W3RqmFGvH7yZl8Lp1s1pZrmgi2fTv81LL_sVDEf2n_2VERV_rBQC_n4S_xc_l5_H6_fX_v_7d_L2_f3_9_Dy_v_Q_i5f3_v_V_1//V_bvEGFiAY_xWA46_xXj4_1eP9_v_X_y_7X_1_9X_L_3_9X_X_3_9X_X_3_9X_X_3_HW_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_e_-9px_4Q2zTAAAAAElFTkSuQmCC');
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        /* Контейнер для рамки таймера */
+        .timer-frame {
+            display: flex;
+            gap: 20px; /* Расстояние между блоками */
+            background-color: #FBCF6B;
+            padding: 20px;
+            border-radius: 18px; /* Скругление углов рамки */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Стили для каждого блока времени (часы, минуты, секунды) */
+        .time-box {
+            background-color: #222;
+            padding: 20px 0;
+            width: 130px;
+            text-align: center;
+            border-radius: 12px; /* Скругление углов блока */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 120px;
+        }
+        
+        /* Стили для чисел */
+        .time-box .hours {
+            color: #ffffff;
+            font-size: 64px;
+            font-weight: 500;
+            line-height: 1;
+        }
+        .time-box .minutes {
+            color: #ffffff;
+            font-size: 64px;
+            font-weight: 500;
+            line-height: 1;
+        }
+        .time-box .seconds {
+            color: #ffffff;
+            font-size: 64px;
+            font-weight: 500;
+            line-height: 1;
+        }
+        
+        /* Стили для подписей (Часы, Минуты, Секунды) */
+        .time-box .label {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 300;
+            margin-top: 8px;
+        }
+
+        /* Адаптация для мобильных устройств */
+        @media (max-width: 600px) {
+            .timer-frame {
+                flex-direction: column;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .time-box {
+                width: 180px; /* Ширина блоков на мобильных */
+                min-height: 100px;
+                padding: 15px 0;
+            }
+
+            .time-box .hours {
+                font-size: 52px;
+            }
+            .time-box .minutes {
+                font-size: 52px;
+            }
+            .time-box .seconds {
+                font-size: 52px;
+            }
+
+            .time-box .label {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="timer-frame">
+        <div class="time-box">
+            <div class="hours">17</div>
+            <div class="label">Hours</div>
+        </div>
+        <div class="time-box">
+            <div class="minutes">24</div>
+            <div class="label">Minutes</div>
+        </div>
+        <div class="time-box">
+            <div class="seconds">47</div>
+            <div class="label">Seconds</div>
+        </div>
+    </div>
+
+
+    <script src="./script.js"></script>
+</body>
+</html>
